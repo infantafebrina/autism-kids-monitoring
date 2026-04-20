@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\Infanta Febrina\autism-quiz-app\monitor_headless.py", line 512, in <module>
+    print("\U0001f3a5 Starting Monitor Process")  File "C:\Users\Infanta Febrina\autism-quiz-app\monitor_headless.py", line 503, in write
+    f.write(obj)
+  File "C:\Users\Infanta Febrina\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f3a5' in position 0: character maps to <undefined>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun Learning Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+<div id="app-container">
+    <!-- Main Menu -->
+    <div id="home-screen" class="screen active">
+        <h1>Welcome to Fun Learning!</h1>
+        <p>Choose a game to play</p>
+        <div class="menu-options" id="main-menu-options">
+            <button class="menu-btn btn-blue" onclick="startGame('picture')">
+                <span class="emoji">🍎</span>
+                <span>Find the Picture</span>
+            </button>
+            <button class="menu-btn btn-green" onclick="startGame('shape')">
+                <span class="emoji">⭐</span>
+                <span>Fit the Shape</span>
+            </button>
+            <button class="menu-btn btn-red" onclick="startGame('color')">
+                <span class="emoji">🎨</span>
+                <span>Color Match</span>
+            </button>
+            <button class="menu-btn btn-yellow" onclick="startGame('sound')">
+                <span class="emoji">🔊</span>
+                <span>Sound Match</span>
+            </button>
+            <button class="menu-btn btn-purple" onclick="startGame('number')">
+                <span class="emoji">🔢</span>
+                <span>Tap Number</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Picture Game Screen -->
+    <div id="picture-screen" class="screen">
+        <button class="back-btn" onclick="goHome()">🏠 Home</button>
+        <button class="replay-btn" onclick="replayInstruction('picture')">🔊 Replay</button>
+        <h2 id="picture-question">What is this?</h2>
+        <div class="image-display" id="picture-display">🍎</div>
+        <div class="options-container" id="picture-options">
+            <!-- Buttons will be injected here -->
+        </div>
+        <div class="feedback" id="picture-feedback"></div>
+    </div>
+
+    <!-- Shape Game Screen -->
+    <div id="shape-screen" class="screen">
+        <button class="back-btn" onclick="goHome()">🏠 Home</button>
+        <h2 id="shape-question">Drag the shape to its outline!</h2>
+        
+        <div class="shape-game-area">
+            <div class="draggable-container">
+                <div class="shape draggable square" id="drag-square" draggable="true" data-shape="square"></div>
+                <div class="shape draggable circle" id="drag-circle" draggable="true" data-shape="circle"></div>
+                <div class="shape draggable triangle" id="drag-triangle" draggable="true" data-shape="triangle"></div>
+            </div>
+            
+            <div class="drop-container">
+                <div class="shape outline target-circle" id="target-circle" data-shape="circle"></div>
+                <div class="shape outline target-triangle" id="target-triangle" data-shape="triangle"></div>
+                <div class="shape outline target-square" id="target-square" data-shape="square"></div>
+            </div>
+        </div>
+        <div class="feedback" id="shape-feedback"></div>
+    </div>
+
+    <!-- Color Game Screen -->
+    <div id="color-screen" class="screen">
+        <button class="back-btn" onclick="goHome()">🏠 Home</button>
+        <button class="replay-btn" onclick="replayInstruction('color')">🔊 Replay</button>
+        <h2 id="color-question">Select Blue</h2>
+        <div class="options-container" id="color-options">
+        </div>
+        <div class="feedback" id="color-feedback"></div>
+    </div>
+
+    <!-- Sound Game Screen -->
+    <div id="sound-screen" class="screen">
+        <button class="back-btn" onclick="goHome()">🏠 Home</button>
+        <button class="replay-btn" onclick="replayInstruction('sound')">🔊 Replay Sound</button>
+        <h2 id="sound-question">Which animal makes this sound?</h2>
+        <div class="options-container options-image-container" id="sound-options">
+        </div>
+        <div class="feedback" id="sound-feedback"></div>
+    </div>
+
+    <!-- Number Game Screen -->
+    <div id="number-screen" class="screen">
+        <button class="back-btn" onclick="goHome()">🏠 Home</button>
+        <button class="replay-btn" onclick="replayInstruction('number')">🔊 Replay</button>
+        <h2 id="number-question">Tap number 7</h2>
+        <div class="image-display" id="number-display" style="font-size: clamp(3rem, 10vw, 6rem); letter-spacing: 10px;"></div>
+        <div class="options-container options-number-container" id="number-options">
+        </div>
+        <div class="feedback" id="number-feedback"></div>
+    </div>
+
+    <!-- Report Modal -->
+    <div id="report-modal" class="report-modal" style="display: none;">
+        <div class="report-modal-content">
+            <h2>📊 Quiz Report</h2>
+            <div class="report-stats">
+                <div class="report-stat">
+                    <span class="stat-label">Focus Score:</span>
+                    <span class="stat-value" id="modal-focus">--</span>
+                </div>
+                <div class="report-stat">
+                    <span class="stat-label">Total Time:</span>
+                    <span class="stat-value" id="modal-time">--</span>
+                </div>
+                <div class="report-stat">
+                    <span class="stat-label">Distractions:</span>
+                    <span class="stat-value" id="modal-distractions">--</span>
+                </div>
+                <div class="report-stat">
+                    <span class="stat-label">Accuracy:</span>
+                    <span class="stat-value" id="modal-accuracy">--</span>
+                </div>
+                <div class="report-stat">
+                    <span class="stat-label">Game Time:</span>
+                    <span class="stat-value" id="modal-game-time">--</span>
+                </div>
+            </div>
+            <div id="modal-message" class="report-message"></div>
+            <button class="menu-btn btn-green" onclick="closeReportModal()">Continue</button>
+        </div>
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
